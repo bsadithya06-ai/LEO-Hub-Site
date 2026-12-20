@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131a"><meta name="description" content="LEO Hub — your personal knowledge workspace.">
+<title>LEO Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1016;--panel:#151a23;--panel2:#1b222d;--line:#293241;--ink:#f2f5f9;--muted:#9aa6b6;--accent:#dce8ff;--blue:#9bbcff;--danger:#ff9e9e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#26334a 0%,#111722 38%,var(--bg) 72%);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:24px 22px 54px}.top{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.12em}.mark{width:34px;height:34px;border:1px solid #8ca9d755;border-radius:11px;display:grid;place-items:center;color:#d8e6ff;background:#a8c7ff12}.topright{color:var(--muted);font-size:13px}.hero{padding:54px 0 30px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.045em;margin:12px 0}.hero p{color:var(--muted);max-width:620px;margin:0}.login-wrap{max-width:470px;margin:24px auto 60px}.login{background:linear-gradient(145deg,#1a2230,#121720);border:1px solid #344154;border-radius:22px;padding:28px;box-shadow:0 24px 80px #0007}.login h2{font-size:21px;margin:0 0 5px}.muted{color:var(--muted)}.small{font-size:13px}.field{display:block;width:100%;margin:22px 0 12px;padding:15px 16px;border-radius:12px;border:1px solid #3a4658;background:#0c1119;color:var(--ink);letter-spacing:.14em;outline:none}.field:focus{border-color:#9bbcff;box-shadow:0 0 0 3px #9bbcff20}.primary{width:100%;border:0;border-radius:12px;padding:14px 18px;background:#dce8ff;color:#111722;font-weight:800}.primary:disabled{opacity:.55;cursor:wait}.message{min-height:22px;margin-top:12px;font-size:13px;color:var(--muted)}.message.error{color:var(--danger)}.privacy{border-top:1px solid #ffffff12;margin-top:20px;padding-top:16px;color:var(--muted);font-size:12px}.workspace{display:none}.workspace.visible{display:block}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0}.bar h1{font-size:26px;margin:0;letter-spacing:-.03em}.ghost{background:#ffffff08;border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:10px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:#151a23d9;border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{font-size:16px;margin:0 0 4px}.desc{color:var(--muted);font-size:13px;margin:0 0 18px}.drop{border:1px dashed #536176;border-radius:14px;background:#0e141e;padding:26px;text-align:center}.drop strong{font-size:14px}.drop p{font-size:12px;color:var(--muted);margin:6px 0 16px}.secondary{display:inline-block;background:#e4ecfb;color:#131a25;border-radius:9px;padding:9px 13px;font-weight:700;font-size:13px}.source{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff12}.source:last-child{border:0}.source small{display:block;color:var(--muted);font-size:12px}.toggle{width:40px;height:23px;border-radius:99px;background:#394454;position:relative;flex:none}.toggle:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#e7edf7;transition:.16s}.toggle.on{background:#7e9ccf}.toggle.on:after{left:20px}.file{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:13px}.file:last-child{border:0}.notice{margin-top:18px;border:1px solid #554d38;background:#211e17;color:#c9c0ad;padding:14px 16px;border-radius:13px;font-size:12px}.notice strong{color:#f0dfb7}.foot{color:#687487;text-align:center;font-size:12px;margin-top:38px}
+@media(max-width:740px){.shell{padding:16px}.hero{padding:38px 0 18px}.grid{grid-template-columns:1fr}.login{padding:23px}.bar{align-items:flex-start}.topright{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><span class="mark">L</span><span>LEO</span></div><div class="topright">PERSONAL KNOWLEDGE HUB</div></header>
+<section class="hero" id="hero"><div class="eyebrow">One workspace · Your access</div><h1>Welcome to LEO Hub.</h1><p>A private starting point for your knowledge library, source preferences and future LEO tools.</p></section>
+<section class="login-wrap" id="loginWrap"><div class="login">
+<h2>Unlock your workspace</h2><p class="muted small">Use the same 48-character recovery code you use in the LEO Android app.</p>
+<form id="loginForm"><label class="small muted" for="recovery">Recovery code</label><input class="field" id="recovery" name="recovery" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="48" minlength="48" placeholder="48-character code" required><button class="primary" id="unlock" type="submit">Unlock LEO Hub</button><div class="message" id="loginMessage" role="status" aria-live="polite"></div></form>
+<div class="privacy">Your recovery code is sent directly to LEO’s existing verification function over HTTPS. It is not saved in local storage, cookies or the page.</div>
+</div></section>
+<main class="workspace" id="workspace">
+<div class="bar"><div><div class="eyebrow">Workspace</div><h1>Your knowledge, organised.</h1></div><button class="ghost" id="lock">Lock workspace</button></div>
+<div class="grid">
+<section class="card"><h2>Knowledge library</h2><p class="desc">Choose documents you own or have permission to use.</p><div class="drop"><strong>Bring your knowledge to LEO</strong><p>Choose PDF, text or Markdown files to preview their names in this browser.</p><label class="secondary" for="files">Choose files</label><input id="files" type="file" multiple accept=".pdf,.txt,.md" hidden></div><div id="fileList"></div><div class="message" id="fileStatus">No files selected.</div></section>
+<section class="card"><h2>Sources & research</h2><p class="desc">Choose which public catalogues to use in future LEO searches.</p>
+<div class="source"><div>Wikipedia<small>Public encyclopedia</small></div><button class="toggle" aria-label="Toggle Wikipedia" data-source="0"></button></div>
+<div class="source"><div>Google Books<small>Book catalogue</small></div><button class="toggle" aria-label="Toggle Google Books" data-source="1"></button></div>
+<div class="source"><div>Open Library<small>Open book catalogue</small></div><button class="toggle" aria-label="Toggle Open Library" data-source="2"></button></div>
+<div class="source"><div>Crossref<small>Research metadata</small></div><button class="toggle" aria-label="Toggle Crossref" data-source="3"></button></div>
+<div class="source"><div>OpenAlex<small>Open research catalogue</small></div><button class="toggle" aria-label="Toggle OpenAlex" data-source="4"></button></div>
+<div class="message" id="sourceStatus">Source preferences are saved in this browser only.</div></section></div>
+<div class="notice"><strong>Preview version:</strong> Documents are not uploaded. This website does not yet have cloud storage, Android sync, account management or working plugin controls. Do not use this page to store private documents. Those features will be added and security-tested separately.</div>
+</main>
+<div class="foot">LEO Hub · Built for your own LEO workspace</div>
+</div>
+<script>
+const SUPABASE_URL='https://smieguuigykyylcvftxn.supabase.co';
+const PUBLISHABLE_KEY='sb_publishable_-4O5cCGQcmprQDUAdLHgBQ_Bepz4TIz';
+const VERIFY_URL=SUPABASE_URL+'/functions/v1/Leo-chat';
+const form=document.getElementById('loginForm'),codeInput=document.getElementById('recovery'),unlock=document.getElementById('unlock'),message=document.getElementById('loginMessage');
+let ownerVerified=false;
+form.addEventListener('submit',async event=>{
+ event.preventDefault();const code=codeInput.value.trim();
+ if(!/^[a-fA-F0-9]{48}$/.test(code)){message.textContent='Enter the complete 48-character recovery code.';message.className='message error';return}
+ unlock.disabled=true;unlock.textContent='Verifying…';message.textContent='Checking with LEO…';message.className='message';
+ try{
+  const auth=await fetch(SUPABASE_URL+'/auth/v1/signup',{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLISHABLE_KEY},body:'{}'});
+  const session=await auth.json();if(!auth.ok||!session.access_token)throw new Error('Could not start a secure verification session.');
+  const check=await fetch(VERIFY_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token,'x-leo-recovery-code':code},body:JSON.stringify({mode:'history'})});
+  const result=await check.json();if(!check.ok||result.ownerVerified!==true)throw new Error(result.error||'Recovery code was not accepted.');
+  ownerVerified=true;codeInput.value='';document.getElementById('loginWrap').style.display='none';document.getElementById('hero').style.display='none';document.getElementById('workspace').classList.add('visible');
+ }catch(error){message.textContent=error.message||'Verification failed. Please try again.';message.className='message error';codeInput.value='';}
+ finally{unlock.disabled=false;unlock.textContent='Unlock LEO Hub';}
+});
+document.getElementById('lock').addEventListener('click',()=>{ownerVerified=false;document.getElementById('workspace').classList.remove('visible');document.getElementById('loginWrap').style.display='';document.getElementById('hero').style.display='';codeInput.value='';message.textContent='Workspace locked.';message.className='message';});
+const files=document.getElementById('files'),fileList=document.getElementById('fileList'),fileStatus=document.getElementById('fileStatus');let selected=[];
+files.addEventListener('change',()=>{selected=[...selected,...files.files].filter((f,i,a)=>a.findIndex(x=>x.name===f.name&&x.size===f.size)===i);renderFiles()});
+function renderFiles(){fileList.replaceChildren();selected.forEach((file,index)=>{const row=document.createElement('div');row.className='file';const name=document.createElement('span');name.textContent=file.name+' · '+Math.max(1,Math.round(file.size/1024))+' KB';const remove=document.createElement('button');remove.className='ghost';remove.textContent='Remove';remove.addEventListener('click',()=>{selected.splice(index,1);renderFiles()});row.append(name,remove);fileList.append(row)});fileStatus.textContent=selected.length+' file(s) selected locally. No upload occurred.'}
+document.querySelectorAll('[data-source]').forEach(button=>{const key='leo-hub-source-'+button.dataset.source;const set=on=>{button.classList.toggle('on',on);button.setAttribute('aria-pressed',String(on))};set(localStorage.getItem(key)!=='false');button.addEventListener('click',()=>{const on=!button.classList.contains('on');set(on);localStorage.setItem(key,String(on));document.getElementById('sourceStatus').textContent='Preferences saved in this browser only.'})});
+</script>
+</body></html>
